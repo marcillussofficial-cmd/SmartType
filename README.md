@@ -2,17 +2,18 @@
 
 Version 1.2 · Developed by Exofy LLC
 
-SmartType is a simple on-screen keyboard that runs in the browser. It opens with a loading screen, then asks you to choose a theme (Dark or White) and finish a short setup.
+SmartType is a simple on-screen keyboard that runs in the browser. It opens with a loading screen, then walks you through a short setup: pick a theme and options, turn on the keyboard, then make it your keyboard.
 
 ## Setup options
 
+- Theme (Dark or White)
 - Auto-capitalize
 - Double-space period
 - Key preview
 - Vibrate on key press
 - Text size (Small, Medium, Large)
 
-Your theme and setup choices are saved in the browser. Use **Setup** or **Theme** in the top bar to change them later.
+Your theme and setup choices are saved in the browser. Use **Setup** in the top bar to change them later.
 
 ## Run it
 

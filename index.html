@@ -48,11 +48,12 @@ h1{font-size:1.5rem;font-weight:600;margin:0;text-wrap:balance}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.bar i{animation-duration:.01s}}
 
-/* theme choice */
+/* theme choice (inside set-up step 1) */
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:340px}
 .choice{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:10px;font-weight:600}
 .choice:hover{border-color:var(--accent)}
-.mini{border-radius:8px;padding:44px 6px 8px;display:grid;gap:4px;border:1px solid var(--line)}
+.choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.mini{border-radius:8px;padding:28px 6px 8px;display:grid;gap:4px;border:1px solid var(--line)}
 .mini span{display:flex;justify-content:center;gap:3px}
 .mini b{flex:1;height:13px;border-radius:3px}
 .mini span:nth-child(2){padding-inline:6%} .mini span:nth-child(3){padding-inline:16%}
@@ -78,6 +79,20 @@ h1{font-size:1.5rem;font-weight:600;margin:0;text-wrap:balance}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 .primary{margin-top:10px;min-height:50px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:1.05rem;width:100%}
 #setup .by{text-align:center;margin-top:16px}
+.choices{max-width:none;margin:0 0 18px}
+.dots{display:flex;gap:6px;margin:0 0 14px}
+.dots i{height:4px;flex:1;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.card{border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:6px}
+.card .opt:first-child{border-top:0}
+.sec{background:none;color:var(--accent);font-weight:600;min-height:44px;width:100%;margin-top:6px}
+.primary[disabled]{opacity:.4;cursor:default}
+.hint{color:var(--muted);font-size:.8125rem;line-height:1.4;margin:6px 0 0}
+.pickrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-weight:600}
+.pickrow:first-child{border-top:0}
+.pickrow .tick{color:var(--accent);visibility:hidden}
+.pickrow.sel .tick{visibility:visible}
+.pickrow button{text-align:left;flex:1;min-height:32px;font-weight:600}
 
 /* app */
 header{display:flex;justify-content:space-between;align-items:center;padding:6px 16px;border-bottom:1px solid var(--line)}
@@ -116,31 +131,55 @@ textarea:focus-visible{outline:0}
   <p class="by">Version 1.2 &middot; Exofy LLC</p>
 </section>
 
-<section id="pick" class="screen center" hidden>
-  <h1>Choose a theme</h1>
-  <div class="choices">
-    <button class="choice" data-pick="dark"><div class="mini d" aria-hidden="true"><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>Dark</button>
-    <button class="choice" data-pick="white"><div class="mini w" aria-hidden="true"><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>White</button>
-  </div>
-</section>
-
 <section id="setup" class="screen" hidden>
-  <h1>Set up SmartType</h1>
-  <p class="lead">Choose how the keyboard behaves. You can change these any time from Setup.</p>
-  <label class="opt"><span>Auto-capitalize<small>Start each sentence with a capital letter.</small></span><input class="sw" type="checkbox" id="s_autoCap"></label>
-  <label class="opt"><span>Double-space period<small>Press space twice to type a period and a space.</small></span><input class="sw" type="checkbox" id="s_dotSpace"></label>
-  <label class="opt"><span>Key preview<small>Show a larger letter above the key you press.</small></span><input class="sw" type="checkbox" id="s_preview"></label>
-  <label class="opt"><span>Vibrate on key press<small>Works on phones that support vibration.</small></span><input class="sw" type="checkbox" id="s_haptics"></label>
-  <div class="size" role="group" aria-label="Text size">
-    <b>Text size</b>
-    <div class="seg"><button type="button" data-size="s">Small</button><button type="button" data-size="m">Medium</button><button type="button" data-size="l">Large</button></div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="step" data-step="1">
+    <h1>Set up SmartType</h1>
+    <p class="lead">Choose a theme and how the keyboard behaves. You can change these any time from Setup.</p>
+    <div class="choices" role="group" aria-label="Theme">
+      <button type="button" class="choice" data-pick="dark"><div class="mini d" aria-hidden="true"><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>Dark</button>
+      <button type="button" class="choice" data-pick="white"><div class="mini w" aria-hidden="true"><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>White</button>
+    </div>
+    <label class="opt"><span>Auto-capitalize<small>Start each sentence with a capital letter.</small></span><input class="sw" type="checkbox" id="s_autoCap"></label>
+    <label class="opt"><span>Double-space period<small>Press space twice to type a period and a space.</small></span><input class="sw" type="checkbox" id="s_dotSpace"></label>
+    <label class="opt"><span>Key preview<small>Show a larger letter above the key you press.</small></span><input class="sw" type="checkbox" id="s_preview"></label>
+    <label class="opt"><span>Vibrate on key press<small>Works on phones that support vibration.</small></span><input class="sw" type="checkbox" id="s_haptics"></label>
+    <div class="size" role="group" aria-label="Text size">
+      <b>Text size</b>
+      <div class="seg"><button type="button" data-size="s">Small</button><button type="button" data-size="m">Medium</button><button type="button" data-size="l">Large</button></div>
+    </div>
+    <button type="button" class="primary" data-next>Next</button>
   </div>
-  <button type="button" class="primary" id="finish">Finish setup</button>
+
+  <div class="step" data-step="2" hidden>
+    <h1>Turn on the keyboard</h1>
+    <p class="lead">Switch on SmartType so it can be used for typing.</p>
+    <div class="card">
+      <label class="opt"><span>SmartType<small>Exofy LLC &middot; Version 1.2</small></span><input class="sw" type="checkbox" id="s_kbOn"></label>
+    </div>
+    <p class="hint">Turn the switch on to continue.</p>
+    <button type="button" class="primary" data-next id="next2" disabled>Next</button>
+    <button type="button" class="sec" data-back>Back</button>
+  </div>
+
+  <div class="step" data-step="3" hidden>
+    <h1>Make it your keyboard</h1>
+    <p class="lead">Choose SmartType as the keyboard you type with.</p>
+    <div class="card" role="radiogroup" aria-label="Keyboard">
+      <div class="pickrow" id="row_other"><button type="button" role="radio" aria-checked="false" id="pick_other">Default keyboard</button><svg class="tick" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+      <div class="pickrow" id="row_me"><button type="button" role="radio" aria-checked="false" id="pick_me">SmartType</button><svg class="tick" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+    </div>
+    <p class="hint">Pick SmartType to finish.</p>
+    <button type="button" class="primary" id="finish" disabled>Finish setup</button>
+    <button type="button" class="sec" data-back>Back</button>
+  </div>
+
   <p class="by">SmartType 1.2 &middot; Exofy LLC</p>
 </section>
 
 <main id="app" class="screen" hidden>
-  <header><h1>SmartType</h1><div><button class="link" id="setupBtn">Setup</button><button class="link" id="themeBtn">Theme</button></div></header>
+  <header><h1>SmartType</h1><div><button class="link" id="setupBtn">Setup</button></div></header>
   <textarea id="text" inputmode="none" placeholder="Start typing" aria-label="Your text" spellcheck="false"></textarea>
   <div class="actions"><span id="count">0 characters</span><button class="link" id="clear">Clear</button><button class="link" id="copy">Copy</button></div>
   <div id="kb" role="group" aria-label="Keyboard"></div>
@@ -152,8 +191,8 @@ const text=$('text'),kb=$('kb'),root=document.documentElement;
 let layer='abc',shift='off',lastShift=0,repeat=null,undo=null;
 
 /* saved choices: theme, set-up options, and whether set-up is finished */
-const defaults={autoCap:true,dotSpace:true,preview:true,haptics:false,size:'m'};
-let cfg={...defaults},theme=null,setupDone=false;
+const defaults={autoCap:true,dotSpace:true,preview:true,haptics:false,size:'m',kbOn:false,kbMine:false};
+let cfg={...defaults},theme=null,setupDone=false,step=1;
 function load(){
   try{
     const s=JSON.parse(localStorage.getItem('smarttype')||'null');
@@ -169,6 +208,18 @@ function applyCfg(){
   kb.classList.toggle('nopop',!cfg.preview);
   for(const k of ['autoCap','dotSpace','preview','haptics'])$('s_'+k).checked=cfg[k];
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===cfg.size));
+  const shown=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'white');
+  document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===shown));
+  $('s_kbOn').checked=cfg.kbOn;$('next2').disabled=!cfg.kbOn;
+  $('row_me').classList.toggle('sel',cfg.kbMine);$('row_other').classList.toggle('sel',!cfg.kbMine&&cfg.kbPicked);
+  $('pick_me').setAttribute('aria-checked',cfg.kbMine);$('pick_other').setAttribute('aria-checked',!cfg.kbMine&&!!cfg.kbPicked);
+  $('finish').disabled=!cfg.kbMine;
+}
+function goStep(n){
+  step=n;
+  document.querySelectorAll('.step').forEach(e=>e.hidden=+e.dataset.step!==n);
+  document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i<n));
+  $('setup').scrollTop=0;
 }
 
 const icons={
@@ -275,23 +326,25 @@ $('copy').onclick=()=>{
   try{navigator.clipboard.writeText(text.value).then(()=>$('copy').textContent='Copied',fail)}catch(e){fail()}
 };
 
-/* screens: loading > theme > set-up > keyboard */
-function show(id){for(const s of ['loading','pick','setup','app'])$(s).hidden=s!==id}
+/* screens: loading > set-up (theme + options > turn on > make it yours) > keyboard */
+function show(id){for(const s of ['loading','setup','app'])$(s).hidden=s!==id}
 function openApp(){show('app');draw();autoShift();text.focus()}
+function openSetup(){applyCfg();goStep(1);show('setup')}
 
-document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
-  theme=b.dataset.pick;applyTheme();save();
-  if(setupDone)openApp();else{applyCfg();show('setup')}
-});
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{theme=b.dataset.pick;applyTheme();applyCfg();save()});
 for(const k of ['autoCap','dotSpace','preview','haptics'])
   $('s_'+k).onchange=e=>{cfg[k]=e.target.checked;applyCfg();save()};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{cfg.size=b.dataset.size;applyCfg();save()});
+$('s_kbOn').onchange=e=>{cfg.kbOn=e.target.checked;if(!cfg.kbOn){cfg.kbMine=false;cfg.kbPicked=false}applyCfg();save()};
+$('pick_me').onclick=()=>{cfg.kbMine=true;cfg.kbPicked=true;applyCfg();save()};
+$('pick_other').onclick=()=>{cfg.kbMine=false;cfg.kbPicked=true;applyCfg();save()};
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>goStep(step+1));
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>goStep(step-1));
 $('finish').onclick=()=>{setupDone=true;save();openApp()};
-$('themeBtn').onclick=()=>show('pick');
-$('setupBtn').onclick=()=>{applyCfg();show('setup')};
+$('setupBtn').onclick=openSetup;
 
 load();applyTheme();applyCfg();
-setTimeout(()=>{if(theme&&setupDone)openApp();else show('pick')},2000);
+setTimeout(()=>{if(setupDone)openApp();else openSetup()},2000);
 </script>
 </body>
 </html>
