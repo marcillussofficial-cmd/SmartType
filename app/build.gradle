@@ -1,0 +1,22 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.exofy.smarttype'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.exofy.smarttype'
+        minSdk 24
+        targetSdk 34
+        versionCode 13
+        versionName '1.3'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding 'UTF-8'
+    }
+}
