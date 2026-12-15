@@ -20,6 +20,15 @@ jobs:
       - name: Check out the code
         uses: actions/checkout@v4
 
+      - name: Unpack update zip (if there is one)
+        run: |
+          Z=$(find . -iname "*update*.zip" -not -path "./app/*" | head -1)
+          if [ -n "$Z" ]; then
+            rm -rf /tmp/upd && mkdir /tmp/upd
+            unzip -o "$Z" -d /tmp/upd
+            cp -r /tmp/upd/*/app/. app/
+          fi
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
