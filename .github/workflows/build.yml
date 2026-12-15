@@ -9,7 +9,7 @@ on:
 
 env:
   APP_NAME: SmartType
-  APP_VERSION: "2.3"
+  APP_VERSION: "3.0"
 
 jobs:
   build:
